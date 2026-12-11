@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/lang.js?v=25"></script>
+<title>يوريدا — الرسائل الجماعية</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<style>
+.prog{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:6px;width:130px;}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s;}
+.stat-chip{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;}
+.stat-chip.sent{background:#e3f4ec;color:#237a4d;}
+.stat-chip.pend{background:#fdf3e0;color:#9a6b1a;}
+.stat-chip.sched{background:#e8eefc;color:#3b5bb5;}
+body.dark .stat-chip.sent{background:#1e3d2f;color:#7fd6a8;}
+body.dark .stat-chip.pend{background:#3d3220;color:#f0c878;}
+body.dark .stat-chip.sched{background:#232c44;color:#9db4ec;}
+.bcname{display:flex;align-items:center;gap:9px;font-weight:700;}
+.bcname .wai{width:26px;height:26px;border-radius:9px;background:#25D366;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bcname .wai svg{width:14px;height:14px;fill:#fff;}
+.num{direction:ltr;display:inline-block;}
+.dimc{color:var(--faint);font-size:11.5px;}
+/* معالج الإرسال — خطوات كرزون */
+.wiz{position:fixed;inset:0;background:var(--bg);z-index:60;display:none;flex-direction:column;overflow-y:auto;}
+.wiz.open{display:flex;}
+.wiz-top{display:flex;align-items:center;gap:12px;padding:14px 22px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2;}
+.wiz-top .rcv{font-size:13px;font-weight:700;color:var(--muted);}
+.wiz-top .rcv b{color:var(--text);}
+.wiz-body{max-width:880px;width:100%;margin:0 auto;padding:36px 22px 60px;display:flex;flex-direction:column;gap:18px;}
+.wiz-title{text-align:center;font-size:20px;font-weight:800;margin-bottom:8px;}
+.chcard{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);}
+.chcard .ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.chcard .ic svg{width:19px;height:19px;}
+.chcard .tt{font-size:15px;font-weight:800;}
+.chcard .ds{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.7;}
+.chcard .btn{margin-right:auto;flex-shrink:0;}
+.chcard.selx{position:relative;}
+.chcard .xbtn{position:absolute;top:12px;left:12px;border:none;background:none;color:var(--faint);font-size:15px;cursor:pointer;}
+.wizcard{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);}
+.wizcard .lbl{font-size:12.5px;font-weight:800;margin-bottom:10px;}
+.wizcard select,.wizcard input,.wizcard textarea{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:11px 13px;font-size:13px;color:var(--text);font-family:inherit;outline:none;}
+.wizcard select:focus,.wizcard input:focus,.wizcard textarea:focus{border-color:var(--accent);}
+.tgt-h{font-size:12px;color:var(--muted);font-weight:700;}
+.tgt-box{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 18px;}
+.tgt-box .fh{font-size:12.5px;font-weight:800;}
+.tgt-box .anyall{color:var(--accent);background:none;border:none;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit;padding:0;}
+.fcond{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;}
+.fcond select,.fcond input{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--text);font-family:inherit;outline:none;}
+.fcond .x{border:none;background:none;color:var(--faint);cursor:pointer;font-size:13px;}
+.addcond{border:1.5px dashed var(--border);border-radius:10px;padding:9px 14px;font-size:12px;color:var(--muted);background:transparent;cursor:pointer;font-family:inherit;margin-top:10px;font-weight:700;width:100%;}
+.addcond:hover{border-color:var(--accent);color:var(--accent);}
+.flowpick{position:relative;}
+.flowlist{position:absolute;top:calc(100% + 4px);right:0;left:0;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);max-height:220px;overflow-y:auto;display:none;z-index:5;}
+.flowlist.open{display:block;}
+.flowlist button{display:block;width:100%;text-align:right;background:none;border:none;padding:10px 14px;font-size:13px;color:var(--text);cursor:pointer;font-family:inherit;}
+.flowlist button:hover{background:var(--panel2);}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><div class="mark" style="width:30px;height:30px;border-radius:9px;"><div class="bub" style="width:13px;height:10px;"></div></div><div class="bname" style="font-size:15px;">يوريدا</div></div>
+  <div class="links"><a href="dashboard.html">التحليلات</a><a href="inbox.html">الوارد</a><a href="contacts.html">جهات الاتصال</a><a href="flows.html">الفلوهات</a></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="mark"><div class="bub"></div></div>
+      <div><div class="bname">يوريدا</div><div class="bsub">بوتات واتساب لمنشأتك</div></div>
+    </div>
+    <div class="nav">
+      <a href="dashboard.html"><span class="nic">ت</span>التحليلات</a>
+      <a href="inbox.html"><span class="nic">ص</span>صندوق الوارد<span class="tag">2</span></a>
+      <a href="pipelines.html"><span class="nic">م</span>المسارات</a>
+      <a href="contacts.html"><span class="nic">ج</span>جهات الاتصال</a>
+      <a href="ai.html"><span class="nic">ذ</span>مركز الذكاء</a>
+      <a href="flows.html"><span class="nic">ف</span>الفلوهات</a>
+      <a href="broadcasts.html" class="on"><span class="nic">ر</span>الرسائل الجماعية</a>
+      <a href="tools.html"><span class="nic">أ</span>الأدوات</a>
+      <a href="settings.html"><span class="nic">إ</span>الإعدادات</a>
+      <a href="whatsapp.html"><span class="nic">ق</span>قوالب واتساب</a>
+      <a href="store.html"><span class="nic">ن</span>قوالب البوت</a>
+    </div>
+    <div class="sidefoot"><button class="themebtn" onclick="toggleTheme()" id="themebtn">الوضع الداكن</button></div>
+  </div>
+  <div class="main">
+    <div class="pagehead">
+      <h2>الرسائل الجماعية</h2>
+      <button class="btn" id="sendbtn">+ محاكاة حملة</button>
+    </div>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr>
+          <th>الاسم</th><th>الحالة</th><th>الجمهور المقدّر ⓘ</th><th>أُرسلت</th><th>سُلّمت</th><th>شوهدت</th><th>نُقر رابطها</th><th>فشلت</th><th>التاريخ</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="tblfoot"><span id="total"></span><span style="margin-right:auto;display:flex;gap:10px;align-items:center;"><button class="btn ghost" id="expbtn" style="padding:6px 14px;font-size:12px;">تصدير البيانات</button><span>صفحة 1 من 1</span></span></div>
+    </div>
+  </div>
+</div>
+<div class="wiz" id="wiz">
+  <div class="wiz-top">
+    <div class="rcv">المستلمون: <b id="wreceivers">8</b></div>
+    <div style="margin-right:auto;display:flex;gap:8px;">
+      <button class="btn ghost" id="wcancel">إلغاء</button>
+      <button class="btn" id="wsend" disabled>تشغيل المحاكاة</button>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);margin:12px">معاينة تجريبية. لن تُرسل رسائل حقيقية.</p><div class="wiz-body" id="wbody"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/broadcasts.js?v=3"></script>
+<script>
+function toggleTheme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);document.getElementById('themebtn').textContent=d?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('ytheme',d?'dark':'light');}catch(e){}}
+try{if(localStorage.getItem('ytheme')==='dark'){document.body.classList.add('dark');document.getElementById('themebtn').textContent='الوضع الفاتح';}}catch(e){}
+</script>
+<script>
+document.getElementById('expbtn').onclick=()=>{
+ const rows=[...document.querySelectorAll('.tbl thead tr,.tbl tbody tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(c=>'"'+c.innerText.replace(/"/g,'""').replace(/\s+/g,' ').trim()+'"').join(','));
+ const csv='\uFEFF'+rows.join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='yorida-broadcasts.csv';a.click();
+ toast('صُدّرت البيانات ✓ (CSV)');
+};
+</script>
+</body>
+</html>
