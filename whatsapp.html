@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/lang.js?v=25"></script>
+<title>يوريدا — قناة واتساب</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<style>
+.crumbs{font-size:12px;color:var(--faint);font-weight:700;margin-bottom:14px;}
+.crumbs a{color:var(--muted);text-decoration:none;}
+.crumbs a:hover{color:var(--accent);}
+.phonecard{background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px;}
+.phonecard .pn{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;direction:ltr;justify-content:flex-end;unicode-bidi:plaintext;}
+.phonecard .pn .dot{width:12px;height:12px;border-radius:50%;background:#22c55e;flex:none;}
+.phonecard .bn{font-size:12px;color:var(--muted);font-weight:700;margin-top:4px;}
+.esw{position:relative;display:inline-block;width:38px;height:21px;}
+.esw input{display:none;}
+.esw span{position:absolute;inset:0;background:#cbd5e1;border-radius:20px;transition:.18s;cursor:pointer;}
+.esw span:before{content:'';position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:3px;inset-inline-start:3px;transition:.18s;}
+.esw input:checked+span{background:#007bff;}
+.esw input:checked+span:before{transform:translateX(-17px);}
+html[dir=ltr] .esw input:checked+span:before{transform:translateX(17px);}
+.wtabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:0;overflow-x:auto;}
+.wtabs button{border:none;background:none;font-family:inherit;font-size:13px;font-weight:800;color:var(--muted);padding:10px 16px;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap;}
+.wtabs button.on{color:var(--accent);border-bottom-color:var(--accent);}
+.wpane{background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;box-shadow:var(--shadow);overflow:hidden;}
+.gbtn{display:block;width:100%;text-align:center;background:var(--panel2);border:none;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--text);padding:15px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .12s;}
+.gbtn:hover{background:var(--border);}
+.gbtn:last-child{border-bottom:none;}
+.empty{padding:44px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;}
+.wrow{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--panel2);}
+.wrow .wt{font-size:13px;font-weight:800;}
+.wrow .wd{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;}
+.wrow .ctl{margin-right:auto;}
+.stchip{font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 10px;background:#e7f4ec;color:#1d7a4d;}
+.stchip.pend{background:#fdf3e3;color:#b8860b;}
+.idsfoot{display:flex;gap:26px;justify-content:center;margin-top:18px;font-size:11px;color:var(--faint);font-weight:700;flex-wrap:wrap;}
+.tmodal{position:fixed;inset:0;background:rgba(20,15,10,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:20px;}
+.tmodal.open{display:flex;}
+.tcard{background:var(--panel);border:1px solid var(--panel2);border-radius:16px;padding:20px;width:100%;max-width:420px;box-shadow:0 18px 50px rgba(0,0,0,.25);max-height:85vh;overflow:auto;}
+.tcard .tt{font-weight:800;font-size:14.5px;margin-bottom:6px;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><div class="mark" style="width:30px;height:30px;border-radius:9px;"><div class="bub" style="width:13px;height:10px;"></div></div><div class="bname" style="font-size:15px;">يوريدا</div></div>
+  <div class="links"><a href="dashboard.html">التحليلات</a><a href="inbox.html">الوارد</a><a href="contacts.html">جهات الاتصال</a><a href="flows.html">الفلوهات</a></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="mark"><div class="bub"></div></div>
+      <div><div class="bname">يوريدا</div><div class="bsub">بوتات واتساب لمنشأتك</div></div>
+    </div>
+    <div class="nav">
+      <a href="dashboard.html"><span class="nic">ت</span>التحليلات</a>
+      <a href="inbox.html"><span class="nic">ص</span>صندوق الوارد<span class="tag">2</span></a>
+      <a href="pipelines.html"><span class="nic">م</span>المسارات</a>
+      <a href="contacts.html"><span class="nic">ج</span>جهات الاتصال</a>
+      <a href="ai.html"><span class="nic">ذ</span>مركز الذكاء</a>
+      <a href="flows.html"><span class="nic">ف</span>الفلوهات</a>
+      <a href="broadcasts.html"><span class="nic">ر</span>الرسائل الجماعية</a>
+      <a href="tools.html"><span class="nic">أ</span>الأدوات</a>
+      <a href="settings.html"><span class="nic">إ</span>الإعدادات</a>
+      <a href="whatsapp.html" class="on"><span class="nic">ق</span>قوالب واتساب</a>
+      <a href="store.html"><span class="nic">ن</span>قوالب البوت</a>
+    </div>
+    <div class="sidefoot"><button class="themebtn" onclick="toggleTheme()" id="themebtn">الوضع الداكن</button></div>
+  </div>
+  <div class="main">
+    <div class="crumbs"><a href="settings.html">الإعدادات</a> / <a href="settings.html">القنوات</a> / …</div>
+    <div class="phonecard">
+      <div class="pn">رقم تجريبي غير مرتبط</div>
+      <div class="bn">يوريدا — عرض تجريبي</div>
+    </div>
+    <div class="wtabs" id="tabs">
+      <button data-t="links" class="on">روابط مفيدة</button>
+      <button data-t="settings">الإعدادات</button>
+      <button data-t="templates">رسائل القوالب</button>
+      <button data-t="calls">المكالمات</button>
+      <button data-t="waflows">فلوهات واتساب</button>
+    </div>
+    <div class="wpane" id="pane"></div>
+    <div class="idsfoot">
+      <span>WABA ID: DEMO</span>
+      <span>Phone ID: DEMO</span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),1900);}
+const TEMPLATES=[
+ {n:'000',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'001',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'033',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'044',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'11111',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'1992',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'1994',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'2020',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'301',l:'ar',c:'UTILITY',s:'DISABLED',inbox:true},
+ {n:'31',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'400',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'401',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'404',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'500',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'5500',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'5777',l:'ar',c:'UTILITY',s:'REJECTED',inbox:true},
+ {n:'57777',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'60',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'6090',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'708090',l:'en',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'7maia',l:'ar',c:'MARKETING',s:'DISABLED',inbox:true},
+ {n:'a7trad00',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'a7trad11',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'call222',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'cancelled',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'estkmal',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'estkmal2_center',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'finesh',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'finsheng',l:'en',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'frid100',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'friday100',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'frid_100',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'hello_world',l:'en_US',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'iban',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'iban255',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'iban_photo',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'inv920002e',l:'en',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'invo920002',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'invoice92000',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'invo_920001',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'morecartesch',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'motab100',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'motalbat',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'mrkz100',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'mtaw50',l:'en',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'mtawa20',l:'en',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'najm',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'notfound500',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'online_taqdeer',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'otp_',l:'ar',c:'AUTHENTICATION',s:'APPROVED',inbox:true},
+ {n:'pendng_review',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'t110',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'taq100',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'taqdeer_66',l:'ar',c:'MARKETING',s:'APPROVED',inbox:true},
+ {n:'vat',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'vidio100',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'wait10',l:'ar',c:'UTILITY',s:'APPROVED',inbox:true},
+ {n:'wati11',l:'en',c:'UTILITY',s:'APPROVED',inbox:true}
+];
+const WA_DRAFTS='yorida-wa-fixture-drafts';
+try{const drafts=JSON.parse(localStorage.getItem(WA_DRAFTS)||'[]'); if(Array.isArray(drafts))for(const t of drafts){if(t&&typeof t.n==='string'&&/^[a-z0-9_]+$/.test(t.n)&&['ar','en'].includes(t.l)&&['UTILITY','MARKETING','AUTHENTICATION'].includes(t.c)&&!TEMPLATES.some(x=>x.n===t.n)){TEMPLATES.unshift({n:t.n,l:t.l,c:t.c,s:'DRAFT',inbox:false});}}}catch(e){}
+const PANES={
+ links:()=>['التحليلات','رسائل القوالب','طرق الدفع','سجل المدفوعات'].map(n=>`<button class="gbtn" data-n="${n}">${n}</button>`).join(''),
+ settings:()=>`
+  <div class="wrow"><div><div class="wt">اسم العرض</div><div class="wd">الاسم الظاهر للعملاء في واتساب</div></div><div class="ctl" style="font-weight:800;font-size:13px;">يوريدا</div></div>
+  <div class="wrow"><div><div class="wt">جودة الرقم</div><div class="wd">تقييم جودة الرقم من ميتا</div></div><div class="ctl"><span class="stchip">عالية 🟢</span></div></div>
+  <div class="wrow"><div><div class="wt">حد الرسائل</div><div class="wd">عدد العملاء الذين يمكن مراسلتهم كل 24 ساعة</div></div><div class="ctl" style="font-weight:800;font-size:13px;">1,000</div></div>
+  <div class="wrow"><div><div class="wt">الحالة</div></div><div class="ctl"><span class="stchip">غير مرتبط</span></div></div>`,
+ templates:()=>`
+  <div style="padding:14px 20px;border-bottom:1px solid var(--panel2);display:flex;align-items:center;gap:10px;"><span style="font-size:11.5px;color:var(--faint);font-weight:700;">${window.__YLANG==='en'?`${TEMPLATES.length} templates (demo data)`:`${TEMPLATES.length} قالباً (بيانات تجريبية)`}</span><button class="btn" id="newtpl" style="margin-right:auto;">+ قالب جديد</button></div>
+  <div class="tblwrap" style="border:none;border-radius:0;box-shadow:none;"><table class="tbl">
+   <thead><tr><th>الاسم</th><th>اللغة</th><th>الفئة</th><th>الحالة</th><th>الوارد</th></tr></thead>
+   <tbody>${TEMPLATES.map((t,i)=>`<tr><td style="font-weight:800;direction:ltr;text-align:right;">${t.n}</td><td>${t.l}</td><td>${t.c}</td><td><span class="stchip${t.s==='APPROVED'?'':' pend'}">${t.s}</span></td><td><label class="esw"><input type="checkbox" disabled ${t.inbox?'checked':''}><span></span></label></td></tr>`).join('')}</tbody>
+  </table></div>`,
+ calls:()=>`<div class="empty">مكالمات واتساب الصوتية تُدار من هنا في النسخة الحية — لا توجد مكالمات في الديمو.</div>`,
+ waflows:()=>`<div class="empty">فلوهات واتساب (WhatsApp Flows) — نماذج تفاعلية داخل المحادثة.<br><button class="btn" style="margin-top:14px;" onclick="toast('إنشاء فلو واتساب — نسخة تجريبية')">+ إنشاء فلو</button></div>`,
+};
+function show(t){
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ $('pane').innerHTML=PANES[t]();
+ if(t==='links')$('pane').querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{
+   if(b.dataset.n==='التحليلات')location.href='dashboard.html';
+   else if(b.dataset.n==='رسائل القوالب')show('templates');
+   else toast(b.dataset.n+' — في النسخة الحية');
+ });
+ if(t==='templates'){
+  const tplModal=(title,inner,onok)=>{
+   let m=$('tmodal');if(!m){m=document.createElement('div');m.id='tmodal';m.className='tmodal';document.body.appendChild(m);}
+   m.innerHTML=`<div class="tcard"><div class="tt">${title}</div>${inner}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;"><button class="btn ghost" id="tcancel">إلغاء</button><button class="btn" id="tok">حفظ</button></div></div>`;
+   m.classList.add('open');
+   m.onclick=e=>{if(e.target===m)m.classList.remove('open');};
+   $('tcancel').onclick=()=>m.classList.remove('open');
+   $('tok').onclick=()=>{if(onok&&onok()===false)return;m.classList.remove('open');};
+  };
+  $('newtpl').onclick=()=>tplModal('قالب جديد',`
+   <label style="display:block;font-size:12px;font-weight:700;margin:8px 0 4px;">اسم القالب (حروف إنجليزية وأرقام و_ فقط)</label>
+   <input id="tn" style="width:100%;padding:9px 12px;border:1px solid var(--panel2);border-radius:10px;direction:ltr;font-family:inherit;" placeholder="order_update">
+   <label style="display:block;font-size:12px;font-weight:700;margin:8px 0 4px;">اللغة</label>
+   <select id="tl" style="width:100%;padding:9px 12px;border:1px solid var(--panel2);border-radius:10px;font-family:inherit;"><option value="ar">${window.__YLANG==='en'?'Arabic':'العربية'}</option><option value="en">${window.__YLANG==='en'?'English':'الإنجليزية'}</option></select>
+   <label style="display:block;font-size:12px;font-weight:700;margin:8px 0 4px;">الفئة</label>
+   <select id="tc" style="width:100%;padding:9px 12px;border:1px solid var(--panel2);border-radius:10px;font-family:inherit;"><option>UTILITY</option><option>MARKETING</option><option>AUTHENTICATION</option></select>
+   <div style="font-size:11.5px;color:var(--faint);margin-top:10px;">تُحفظ المسودة في هذا المتصفح فقط. لن تُرسل إلى ميتا أو تظهر في الوارد.</div>`,()=>{
+   const n=$('tn').value.trim();
+   if(!/^[a-z0-9_]+$/.test(n)){toast('اسم القالب: حروف إنجليزية صغيرة وأرقام و_ فقط');return false;}
+   if(TEMPLATES.some(x=>x.n===n)){toast('الاسم مستخدم لقالب آخر');return false;}
+   const draft={n,l:$('tl').value,c:$('tc').value,s:'DRAFT',inbox:false};
+   try{localStorage.setItem(WA_DRAFTS,JSON.stringify([...TEMPLATES.filter(x=>x.s==='DRAFT'),draft]));}catch(e){toast('تعذّر حفظ المسودة في هذا المتصفح.');return false;}
+   TEMPLATES.unshift(draft);show('templates');toast('حُفظت المسودة في هذا المتصفح.');
+  });
+  $('pane').querySelectorAll('tbody tr').forEach((r,ri)=>r.onclick=()=>{
+   const t2=TEMPLATES[ri];
+   tplModal('معاينة القالب',`<div style="direction:ltr;text-align:left;font-weight:800;font-size:15px;margin-bottom:10px;">${t2.n}</div>
+   <div class="wrow"><div><div class="wt">اللغة</div></div><div class="ctl" style="font-weight:800;">${window.__YLANG==='en'?(t2.l==='ar'?'Arabic':'English'):(t2.l==='ar'?'العربية':'الإنجليزية')}</div></div>
+   <div class="wrow"><div><div class="wt">الفئة</div></div><div class="ctl" style="font-weight:800;">${t2.c}</div></div>
+   <div class="wrow"><div><div class="wt">الحالة</div></div><div class="ctl"><span class="stchip${t2.s==='APPROVED'?'':' pend'}">${t2.s}</span></div></div>
+   <div class="wrow"><div><div class="wt">الظهور في الوارد</div></div><div class="ctl" style="font-weight:800;">${t2.inbox?'ظاهر ✓':'مخفي'}</div></div>
+   <div style="font-size:11.5px;color:var(--faint);margin-top:10px;">هذه معاينة للبيانات فقط. نص القالب غير متاح في هذه القائمة التجريبية.</div>`,null);
+   $('tok').style.display='none';$('tcancel').textContent=window.__YLANG==='en'?'Close':'إغلاق';
+  });}
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+show('links');
+function toggleTheme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);document.getElementById('themebtn').textContent=d?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('ytheme',d?'dark':'light');}catch(e){}}
+try{if(localStorage.getItem('ytheme')==='dark'){document.body.classList.add('dark');document.getElementById('themebtn').textContent='الوضع الفاتح';}}catch(e){}
+</script>
+</body>
+</html>
