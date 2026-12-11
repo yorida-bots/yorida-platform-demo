@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/lang.js?v=25"></script>
+<title>يوريدا — التحليلات</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<style>
+.chrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px;}
+.chcard{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:var(--shadow);text-align:center;}
+.chcard .cic{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--panel2);border-radius:12px;}
+.chcard .cic svg{width:24px;height:24px;}
+.chcard .cn{font-size:13.5px;font-weight:800;}
+.chcard .test{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--accent);font-weight:800;text-decoration:none;margin-top:4px;padding:5px 14px;border:1px solid var(--accent);border-radius:99px;transition:all .15s;}
+.chcard .test:hover{background:var(--accent);color:#fff;}
+.chcard.addch{border:1.5px dashed var(--border);color:var(--accent);cursor:pointer;justify-content:center;transition:border-color .15s;}
+.chcard.addch:hover{border-color:var(--accent);}
+.chcard.addch .plus{font-size:26px;font-weight:300;line-height:1;}
+.chcard.addch .lbl{font-size:12px;font-weight:800;}
+.anahead{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+.anahead .ttl{font-size:19px;font-weight:800;}
+.anahead .sub{font-size:11.5px;color:var(--muted);font-weight:600;}
+.anahead .spacer{flex:1;}
+.icbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--panel);color:var(--accent);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .45s;}
+.icbtn.spin{transform:rotate(-360deg);}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px;}
+.seg button{border:none;background:transparent;padding:7px 16px;border-radius:9px;font-weight:800;font-size:12.5px;color:var(--muted);cursor:pointer;font-family:inherit;transition:all .15s;}
+.seg button.on{background:var(--accent);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12);}
+.stats4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;}
+.acard{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);}
+.acard .top{display:flex;align-items:center;gap:9px;}
+.acard .aic{width:34px;height:34px;border-radius:10px;background:var(--panel2);display:flex;align-items:center;justify-content:center;flex:none;}
+.acard .aic svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.acard .l{font-size:12px;color:var(--muted);font-weight:800;}
+.acard .n{font-size:30px;font-weight:800;margin-top:10px;letter-spacing:-.5px;font-variant-numeric:tabular-nums;}
+.acard .drow{display:flex;align-items:center;gap:7px;margin-top:7px;}
+.dchip{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#e7f4ec;color:#1d7a4d;}
+.dchip.down{background:#fae9e7;color:#c0392b;}
+.acard .dnote{font-size:10px;color:var(--faint);font-weight:600;}
+.acard.wide{grid-column:1/-1;text-align:center;padding:24px;}
+.acard.wide .top{justify-content:center;}
+.acard.wide .n{font-size:36px;}
+.acard.wide .drow{justify-content:center;}
+.chartrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px;}
+.chartcard{background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;position:relative;}
+.chartcard .ch-h{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--panel2);font-size:13px;font-weight:800;}
+.chartcard .ch-h .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+.chartcard .ch-h .dl{margin-right:auto;color:var(--faint);cursor:pointer;font-size:14px;}
+.chartcard canvas{display:block;width:100%;height:250px;cursor:crosshair;}
+.tip{position:absolute;pointer-events:none;background:var(--text);color:var(--bg);font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+.tip small{display:block;font-weight:600;opacity:.75;font-size:10px;}
+.my_table{width:100%!important;border:solid .7px #e6e6e6;border-right:none;border-left:none;background-color:#fff;border-collapse:collapse;}
+body.dark .my_table{background-color:var(--panel);}
+.my_table tr th{text-align:center;padding-top:1em;padding-bottom:1em;margin:0!important;border-bottom:solid .7px #e6e6e6!important;font-weight:bold;color:#222;font-size:13px;}
+body.dark .my_table tr th{color:var(--text);}
+.my_table tr td{padding-top:.5em;padding-bottom:.5em;border-bottom:solid .7px #e6e6e6!important;color:#555;font-size:13px;text-align:center;}
+body.dark .my_table tr td{color:var(--muted);}
+.demonote{font-size:10.5px;color:var(--faint);margin-top:14px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><div class="mark" style="width:30px;height:30px;border-radius:9px;"><div class="bub" style="width:13px;height:10px;"></div></div><div class="bname" style="font-size:15px;">يوريدا</div></div>
+  <div class="links"><a href="dashboard.html" class="on">التحليلات</a><a href="inbox.html">الوارد</a><a href="contacts.html">جهات الاتصال</a><a href="flows.html">الفلوهات</a></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="mark"><div class="bub"></div></div>
+      <div><div class="bname">يوريدا</div><div class="bsub">بوتات واتساب لمنشأتك</div></div>
+    </div>
+    <div class="nav">
+      <a href="dashboard.html" class="on"><span class="nic">ت</span>التحليلات</a>
+      <a href="inbox.html"><span class="nic">ص</span>صندوق الوارد<span class="tag">2</span></a>
+      <a href="pipelines.html"><span class="nic">م</span>المسارات</a>
+      <a href="contacts.html"><span class="nic">ج</span>جهات الاتصال</a>
+      <a href="ai.html"><span class="nic">ذ</span>مركز الذكاء</a>
+      <a href="flows.html"><span class="nic">ف</span>الفلوهات</a>
+      <a href="broadcasts.html"><span class="nic">ر</span>الرسائل الجماعية</a>
+      <a href="tools.html"><span class="nic">أ</span>الأدوات</a>
+      <a href="settings.html"><span class="nic">إ</span>الإعدادات</a>
+      <a href="whatsapp.html"><span class="nic">ق</span>قوالب واتساب</a>
+      <a href="store.html"><span class="nic">ن</span>قوالب البوت</a>
+    </div>
+    <div class="sidefoot"><button class="themebtn" onclick="toggleTheme()" id="themebtn">الوضع الداكن</button></div>
+  </div>
+  <div class="main">
+    <div class="chrow" id="channels"></div>
+    <div class="anahead">
+      <div>
+        <div class="ttl">نظرة عامة على الأداء</div>
+        <div class="sub">مؤشرات العملاء والمحادثات وزمن الرد</div>
+      </div>
+      <div class="spacer"></div>
+      <button class="icbtn" id="refreshbtn" title="تحديث">⟳</button>
+      <div class="seg" id="range">
+        <button data-v="1">اليوم</button>
+        <button data-v="7" class="on">آخر 7 أيام</button>
+        <button data-v="30">آخر 30 يوماً</button>
+      </div>
+    </div>
+    <div class="stats4" id="stats"></div>
+    <div class="chartrow">
+      <div class="chartcard"><div class="ch-h"><span class="dot" style="background:#1b6b58"></span>إجمالي العملاء <span class="dchip" id="totChg"></span><span class="dl" title="تنزيل">⬇</span></div><canvas id="chTotal"></canvas><div class="tip" id="tipTotal"></div></div>
+      <div class="chartcard"><div class="ch-h"><span class="dot" style="background:#2e8a70"></span>العملاء الجدد <span class="dchip" id="newChg"></span><span class="dl" title="تنزيل">⬇</span></div><canvas id="chNew"></canvas><div class="tip" id="tipNew"></div></div>
+    </div>
+    <div class="chartrow">
+      <div class="chartcard"><div class="ch-h"><span class="dot" style="background:#7c5cbf"></span>متوسط زمن الاستجابة (دقائق) <span class="dl" title="تنزيل">⬇</span></div><canvas id="chResp"></canvas><div class="tip" id="tipResp"></div></div>
+      <div class="chartcard"><div class="ch-h"><span class="dot" style="background:#b91c1c"></span>متوسط مدة المحادثة (دقائق) <span class="dl" title="تنزيل">⬇</span></div><canvas id="chDur"></canvas><div class="tip" id="tipDur"></div></div>
+    </div>
+    <div class="chartcard" style="margin-top:14px">
+      <div class="ch-h"><span class="dot" style="background:#1b6b58"></span>أداء الأدمنز <span class="dl" title="تنزيل">⬇</span></div>
+      <table class="my_table" id="adminsT"><thead><tr><th>الأدمن</th><th>الرسائل المرسلة</th><th>العملاء</th><th>زمن الاستجابة</th><th>زمن أول رد</th><th>المحادثات المسندة</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="demonote">كل الأرقام تجريبية للمعاينة — النسخة الحية تسحب من حسابك الفعلي.</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/dashboard.js?v=5"></script>
+<script>
+function toggleTheme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);document.getElementById('themebtn').textContent=d?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('ytheme',d?'dark':'light');}catch(e){}}
+try{if(localStorage.getItem('ytheme')==='dark'){document.body.classList.add('dark');document.getElementById('themebtn').textContent='الوضع الفاتح';}}catch(e){}
+</script>
+</body>
+</html>
