@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/lang.js?v=25"></script>
+<title>يوريدا — قوالب البوت</title>
+<link rel="stylesheet" href="assets/style.css?v=10">
+<style>
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1000px;}
+.tpl{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px;cursor:pointer;transition:all .15s;}
+.tpl:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--accent);}
+.tpl .tlg{width:58px;height:58px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tpl .tlg .mark{width:30px;height:30px;border-radius:9px;}
+.tpl .tlg .bub{width:14px;height:11px;}
+.tpl h3{font-size:13.5px;font-weight:800;}
+.tpl .by{font-size:11px;color:var(--faint);margin-top:4px;direction:ltr;text-align:right;}
+.tpl .inst{margin-right:auto;font-size:10px;font-weight:800;color:#1e7d4f;background:#e2f4e7;border-radius:99px;padding:4px 10px;flex-shrink:0;display:none;}
+body.dark .tpl .inst{background:#1e3a2a;color:#7fd0a5;}
+.tpl.done .inst{display:block;}
+.tpl.done{opacity:.85;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><div class="mark" style="width:30px;height:30px;border-radius:9px;"><div class="bub" style="width:13px;height:10px;"></div></div><div class="bname" style="font-size:15px;">يوريدا</div></div>
+  <div class="links"><a href="dashboard.html">التحليلات</a><a href="inbox.html">الوارد</a><a href="contacts.html">جهات الاتصال</a><a href="flows.html">الفلوهات</a></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="mark"><div class="bub"></div></div>
+      <div><div class="bname">يوريدا</div><div class="bsub">بوتات واتساب لمنشأتك</div></div>
+    </div>
+
+    <div class="nav">
+      <a href="dashboard.html"><span class="nic">ت</span>التحليلات</a>
+      <a href="inbox.html"><span class="nic">ص</span>صندوق الوارد<span class="tag">2</span></a>
+      <a href="pipelines.html"><span class="nic">م</span>المسارات</a>
+      <a href="contacts.html"><span class="nic">ج</span>جهات الاتصال</a>
+      <a href="ai.html"><span class="nic">ذ</span>مركز الذكاء</a>
+      <a href="flows.html"><span class="nic">ف</span>الفلوهات</a>
+      <a href="broadcasts.html"><span class="nic">ر</span>الرسائل الجماعية</a>
+      <a href="tools.html"><span class="nic">أ</span>الأدوات</a>
+      <a href="settings.html"><span class="nic">إ</span>الإعدادات</a>
+      <a href="whatsapp.html"><span class="nic">ق</span>قوالب واتساب</a>
+      <a href="store.html" class="on"><span class="nic">ن</span>قوالب البوت</a>
+    </div>
+    <div class="sidefoot"><button class="themebtn" onclick="toggleTheme()" id="themebtn">الوضع الداكن</button></div>
+  </div>
+  <div class="main">
+    <div class="pagehead"><h2>قوالب البوت</h2></div>
+    <div class="tplgrid" id="grid"></div>
+  </div>
+</div>
+<div class="cmodal" id="cmodal"><div class="box"><div class="t" id="cmt"></div><div id="cmb"></div><div class="row"><button class="btn ghost" id="cmcancel">إلغاء</button><button class="btn" id="cmok">تثبيت</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),1800);}
+function openModal(title,body,onOk){$('cmt').textContent=title;$('cmb').innerHTML=body;$('cmodal').classList.add('open');$('cmok').onclick=()=>{if(onOk&&onOk()===false)return;$('cmodal').classList.remove('open');};}
+$('cmcancel').onclick=()=>$('cmodal').classList.remove('open');
+$('cmodal').addEventListener('click',e=>{if(e.target.id==='cmodal')$('cmodal').classList.remove('open');});
+/* فلوهات جاهزة لكل قالب — بنفس بنية الباني (v3) */
+function N(id,type,x,y,d){d._v3=1;return{id,type,x,y,d};}
+function E(f,t,o){const e={f,t};if(o!=null)e.o=o;return e;}
+const TPLS=[
+ {n:'قالب حجز سطحة',by:'يوريدا',flow:{
+  nodes:[
+   N('t1','start',3300,380,{trigger:'كلمة «سطحة»'}),
+   N('t2','msg',2970,380,{channel:'WhatsApp',items:[{kind:'text',body:'أهلاً بك في سطحة الرياض 🚗 كيف نقدر نخدمك اليوم؟'}],qrs:[]}),
+   N('t3','msg',2640,380,{channel:'WhatsApp',items:[{kind:'userdata',body:'في أي مدينة توجد السيارة؟',replytype:'نص',field:'city',retry:'اكتب اسم المدينة من فضلك',skip:''}],qrs:[]}),
+   N('t4','condition',2310,380,{all:true,conds:[{field:'city',op:'يحتوي',value:'الرياض'}]}),
+   N('t5','msg',2310,650,{channel:'WhatsApp',items:[{kind:'text',body:'نعتذر منك، تغطيتنا حالياً داخل الرياض فقط ونوسّع قريباً بإذن الله 🙏'}],qrs:[]}),
+   N('t6','msg',1980,380,{channel:'WhatsApp',items:[{kind:'text',body:'تم استلام طلبك ✅ الفني يتواصل معك خلال دقائق.'}],qrs:[]})
+  ],
+  edges:[E('t1','t2'),E('t2','t3'),E('t3','t4'),E('t4','t6',0),E('t4','t5',1)]}},
+ {n:'قالب تتبع الطلب متجر سلة',by:'يوريدا',flow:{
+  nodes:[
+   N('t1','start',3300,380,{trigger:'كلمة «تتبع» أو «طلبي»'}),
+   N('t2','msg',2970,380,{channel:'WhatsApp',items:[{kind:'userdata',body:'اكتب رقم طلبك من متجر سلة:',replytype:'نص',field:'order_no',retry:'اكتب رقم الطلب من فضلك',skip:''}],qrs:[]}),
+   N('t3','actions',2640,380,{items:[{kind:'api',method:'GET',url:'',demoFixture:'salla',bodytype:'json',map:[{jp:'$.status',field:'order_status'}]}]}),
+   N('t4','msg',2310,380,{channel:'WhatsApp',items:[{kind:'text',body:'حالة طلبك رقم {{order_no}}: {{order_status}} 📦'}],qrs:[]})
+  ],
+  edges:[E('t1','t2'),E('t2','t3'),E('t3','t4',0)]}},
+ {n:'قالب تتبع الطلب زد',by:'يوريدا',flow:{
+  nodes:[
+   N('t1','start',3300,380,{trigger:'كلمة «تتبع» أو «طلبي»'}),
+   N('t2','msg',2970,380,{channel:'WhatsApp',items:[{kind:'userdata',body:'اكتب رقم طلبك من متجر زد:',replytype:'نص',field:'order_no',retry:'اكتب رقم الطلب من فضلك',skip:''}],qrs:[]}),
+   N('t3','actions',2640,380,{items:[{kind:'api',method:'GET',url:'',demoFixture:'zid',bodytype:'json',map:[{jp:'$.status',field:'order_status'}]}]}),
+   N('t4','msg',2310,380,{channel:'WhatsApp',items:[{kind:'text',body:'حالة طلبك رقم {{order_no}}: {{order_status}} 📦'}],qrs:[]})
+  ],
+  edges:[E('t1','t2'),E('t2','t3'),E('t3','t4',0)]}},
+ {n:'قالب مزامنة مع يوريدا شات',by:'يوريدا',flow:{
+  nodes:[
+   N('t1','start',3300,380,{trigger:'أول رسالة من عميل جديد'}),
+   N('t2','actions',2970,380,{items:[{kind:'api',method:'POST',url:'',demoFixture:'sync',bodytype:'json',map:[]}]}),
+   N('t3','msg',2640,380,{channel:'WhatsApp',items:[{kind:'text',body:'أهلاً بك! تم تسجيلك في نظامنا ✅'}],qrs:[]})
+  ],
+  edges:[E('t1','t2'),E('t2','t3',0)]}},
+ {n:'أتمتة الدفع عند الاستلام COD',by:'يوريدا',flow:{
+  nodes:[
+   N('t1','start',3300,380,{trigger:'كلمة «طلب»'}),
+   N('t2','msg',2970,380,{channel:'WhatsApp',items:[{kind:'options',body:'طلبك بالدفع عند الاستلام. هل تؤكد الطلب؟',options:['تأكيد الطلب','إلغاء الطلب']}],qrs:[]}),
+   N('t3','actions',2640,380,{items:[{kind:'api',method:'POST',url:'',demoFixture:'cod',bodytype:'json',map:[]}]}),
+   N('t4','msg',2310,380,{channel:'WhatsApp',items:[{kind:'text',body:'تم تأكيد طلبك بالدفع عند الاستلام ✅'}],qrs:[]}),
+   N('t5','msg',2640,650,{channel:'WhatsApp',items:[{kind:'text',body:'أُلغي الطلب التجريبي.'}],qrs:[]})
+  ],
+  edges:[E('t1','t2'),E('t2','t3',0),E('t2','t5',1),E('t3','t4',0)]}},
+ {n:'المتغيرات والحقول المخصصة',by:'يوريدا',flow:{
+  nodes:[
+   N('t1','start',3300,380,{trigger:'أول رسالة'}),
+   N('t2','msg',2970,380,{channel:'WhatsApp',items:[{kind:'userdata',body:'ما اسمك الكريم؟',replytype:'نص',field:'name',retry:'اكتب اسمك من فضلك',skip:''}],qrs:[]}),
+   N('t3','msg',2640,380,{channel:'WhatsApp',items:[{kind:'text',body:'تشرفنا فيك يا {{name}} 🌟'}],qrs:[]})
+  ],
+  edges:[E('t1','t2'),E('t2','t3')]}},
+ {n:'ترحيب وتقييم الخدمة',by:'يوريدا',flow:{
+  nodes:[
+   N('t1','start',3300,380,{trigger:'أول رسالة'}),
+   N('t2','msg',2970,380,{channel:'WhatsApp',items:[{kind:'text',body:'أهلاً وسهلاً بك 🌟 نسعد بخدمتك دائماً.'}],qrs:[]}),
+   N('t3','msg',2640,380,{channel:'WhatsApp',items:[{kind:'userdata',body:'كيف تقيّم تجربتك معنا من 1 إلى 5؟',replytype:'رقم',field:'rating',retry:'اكتب رقماً من 1 إلى 5',skip:''}],qrs:[]}),
+   N('t4','msg',2310,380,{channel:'WhatsApp',items:[{kind:'text',body:'شكراً لتقييمك ({{rating}}/5) — ملاحظاتك تهمنا 🙏'}],qrs:[]})
+  ],
+  edges:[E('t1','t2'),E('t2','t3'),E('t3','t4')]}}
+];
+let installed=new Set();
+try{const ix0=JSON.parse(localStorage.getItem('yorida-flows')||'[]');ix0.forEach(f=>{const m=/^ftpl(\d+)$/.exec(f.id||'');if(m&&localStorage.getItem('yorida-flow-'+f.id))installed.add(+m[1]-1);});}catch(e){}
+function installFlow(i,v){
+ const fid='ftpl'+(i+1);
+ const flow=JSON.parse(JSON.stringify(TPLS[i].flow));
+ flow.id=fid;flow.name=v;flow.published=false;
+ try{
+  const ix=JSON.parse(localStorage.getItem('yorida-flows')||'[]');
+  localStorage.setItem('yorida-flow-'+fid,JSON.stringify(flow));
+  const meta={id:fid,name:v,published:false,blocks:flow.nodes.length,updated:Date.now()};
+  const j=ix.findIndex(x=>x.id===fid);if(j>=0)ix[j]=meta;else ix.unshift(meta);
+  localStorage.setItem('yorida-flows',JSON.stringify(ix));
+ }catch(e){toast(window.__YLANG==='en'?'Could not save the flow in this browser.':'تعذّر حفظ الفلو في هذا المتصفح.');return false;}
+ installed.add(i);render();
+ toast('ثُبّت القالب وأُنشئ فلو «'+v+'» ✓ — تجده في صفحة الفلوهات');
+}
+function render(){
+ $('grid').innerHTML=TPLS.map((t,i)=>`<div class="tpl ${installed.has(i)?'done':''}" data-i="${i}">
+   <div class="tlg"><div class="mark"><div class="bub"></div></div></div>
+   <div><h3>${esc(t.n)}</h3><div class="by">By ${esc(t.by)}</div></div>
+   <span class="inst">مثبّت ✓</span></div>`).join('');
+ $('grid').querySelectorAll('.tpl').forEach(el=>el.onclick=()=>{
+  const i=+el.dataset.i,t=TPLS[i];
+  if(installed.has(i)){location.href='builder.html?flow=ftpl'+(i+1);return;}
+  openModal('تثبيت قالب',`<p style="font-size:12.5px;color:var(--muted);line-height:1.8;margin-bottom:10px;">سيُنشأ فلو جديد في حسابك من «${esc(t.n)}» وتقدر تعديله في الشات بلدر.</p><label>اسم الفلو الجديد</label><input id="fln" value="${esc(t.n)}">`,()=>{
+   const v=$('fln').value.trim();if(!v)return false;
+   return installFlow(i,v);
+  });
+ });
+}
+render();
+</script>
+<script>
+function toggleTheme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);document.getElementById('themebtn').textContent=d?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('ytheme',d?'dark':'light');}catch(e){}}
+try{if(localStorage.getItem('ytheme')==='dark'){document.body.classList.add('dark');document.getElementById('themebtn').textContent='الوضع الفاتح';}}catch(e){}
+</script>
+</body>
+</html>
