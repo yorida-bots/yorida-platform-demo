@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/lang.js?v=25"></script>
+<title>يوريدا — مركز الذكاء</title>
+<link rel="stylesheet" href="assets/style.css?v=11">
+<style>
+.hero{background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:56px 30px 44px;text-align:center;max-width:880px;margin:26px auto 0;}
+.hero h1{font-size:27px;font-weight:800;}
+.hero .sub{font-size:14px;color:var(--muted);margin-top:10px;}
+.connlbl{font-size:14px;font-weight:800;margin:38px 0 16px;}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.chip{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1.5px solid var(--border);border-radius:12px;padding:12px 20px;font-size:14px;font-weight:800;color:var(--text);cursor:pointer;font-family:inherit;transition:all .15s;}
+.chip:hover{border-color:var(--accent);transform:translateY(-1px);}
+.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-softtext);}
+.chip .lg{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.chip .st{font-size:10px;font-weight:800;color:#1e7d4f;background:#e2f4e7;border-radius:99px;padding:2px 8px;}
+body.dark .chip .st{background:#1e3a2a;color:#7fd0a5;}
+.kwsec{max-width:880px;margin:34px auto 0;}
+.kwsec h2{font-size:15px;font-weight:800;color:var(--muted);text-align:center;margin-bottom:16px;}
+.kwcard{background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;}
+.kwadd{display:flex;gap:9px;margin-bottom:14px;}
+.kwadd input{flex:1;background:var(--panel);border:1.5px solid var(--border);border-radius:12px;padding:11px 15px;font-size:13px;color:var(--text);outline:none;font-family:inherit;transition:all .15s;}
+.kwadd input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.kwlist{display:flex;flex-wrap:wrap;gap:8px;}
+.kw{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;}
+.kw button{background:none;border:none;color:var(--faint);cursor:pointer;font-size:13px;line-height:1;font-family:inherit;}
+.kw button:hover{color:#c03d2e;}
+.kwempty{color:var(--faint);font-size:12.5px;text-align:center;padding:14px;}
+.keybox{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:16px;display:none;}
+.keybox.open{display:block;}
+.keybox label{font-size:11.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:6px;}
+.keybox .krow{display:flex;gap:8px;}
+.keybox input{flex:1;background:var(--panel);border:1.5px solid var(--border);border-radius:10px;padding:9px 13px;font-size:12.5px;color:var(--text);outline:none;font-family:inherit;direction:ltr;text-align:left;}
+.keybox input:focus{border-color:var(--accent);}
+.keybox .hint{font-size:10.5px;color:var(--faint);margin-top:7px;}
+.kwtbl{width:100%;border-collapse:collapse;}
+.kwtbl th{font-size:11px;color:var(--faint);font-weight:800;text-align:right;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg);}
+.kwtbl td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:12.5px;}
+.kwtbl tr:last-child td{border-bottom:none;}
+.kwtbl tbody tr:hover{background:var(--accent-soft);}
+.kwpill{display:inline-block;border-radius:9px;padding:4px 10px;font-size:11.5px;font-weight:700;}
+.kwpill.flow{background:var(--accent-soft);color:var(--accent);}
+.kwpill.txt{background:var(--panel2);color:var(--muted);}
+.kwsw{display:inline-block;position:relative;width:36px;height:20px;background:var(--border);border-radius:20px;cursor:pointer;transition:.2s;vertical-align:middle;}
+.kwsw.on{background:var(--accent);}
+.kwsw::after{content:'';position:absolute;top:2.5px;right:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+.kwsw.on::after{transform:translateX(-15px);}
+.ktype{display:flex;gap:7px;margin:4px 0 10px;}
+.ktype button{flex:1;border:1.5px solid var(--border);background:var(--panel);border-radius:11px;padding:9px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit;}
+.ktype button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.btn.danger{background:#fee;color:#c22;border:1px solid #f5c2c2;}
+.frm label{font-size:11.5px;font-weight:800;color:var(--muted);display:block;margin:10px 0 5px;text-align:right;}
+.frm input,.frm select{width:100%;background:var(--panel);border:1.5px solid var(--border);border-radius:11px;padding:10px 13px;font-size:13px;color:var(--text);outline:none;font-family:inherit;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><div class="mark" style="width:30px;height:30px;border-radius:9px;"><div class="bub" style="width:13px;height:10px;"></div></div><div class="bname" style="font-size:15px;">يوريدا</div></div>
+  <div class="links"><a href="dashboard.html">التحليلات</a><a href="inbox.html">الوارد</a><a href="contacts.html">جهات الاتصال</a><a href="flows.html">الفلوهات</a></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="mark"><div class="bub"></div></div>
+      <div><div class="bname">يوريدا</div><div class="bsub">بوتات واتساب لمنشأتك</div></div>
+    </div>
+
+    <div class="nav">
+      <a href="dashboard.html"><span class="nic">ت</span>التحليلات</a>
+      <a href="inbox.html"><span class="nic">ص</span>صندوق الوارد<span class="tag">2</span></a>
+      <a href="pipelines.html"><span class="nic">م</span>المسارات</a>
+      <a href="contacts.html"><span class="nic">ج</span>جهات الاتصال</a>
+      <a href="ai.html" class="on"><span class="nic">ذ</span>مركز الذكاء</a>
+      <a href="flows.html"><span class="nic">ف</span>الفلوهات</a>
+      <a href="broadcasts.html"><span class="nic">ر</span>الرسائل الجماعية</a>
+      <a href="tools.html"><span class="nic">أ</span>الأدوات</a>
+      <a href="settings.html"><span class="nic">إ</span>الإعدادات</a>
+      <a href="whatsapp.html"><span class="nic">ق</span>قوالب واتساب</a>
+      <a href="store.html"><span class="nic">ن</span>قوالب البوت</a>
+    </div>
+    <div class="sidefoot"><button class="themebtn" onclick="toggleTheme()" id="themebtn">الوضع الداكن</button></div>
+  </div>
+  <div class="main">
+    <div class="hero">
+      <h1>ردود تلقائية ذكية مدعومة بالذكاء الاصطناعي</h1>
+      <div class="sub">رد فوراً على رسائل عملائك بذكاء اصطناعي مدرّب على بيانات منشأتك.</div>
+      <div class="connlbl">اربط مزوّد الذكاء الاصطناعي</div>
+      <div class="chips" id="chips"></div>
+      <div class="keybox" id="keybox">
+        <label id="keylbl">الربط التجريبي</label>
+        <div class="krow"><button class="btn" id="keysave">ربط تجريبي — بلا مفتاح</button></div>
+        <div class="hint">نسخة تجريبية — الربط وهمي، لا يُطلب ولا يُقبل أي مفتاح API.</div>
+      </div>
+    </div>
+    <div class="kwsec">
+      <h2>الكلمات المفتاحية <button class="btn" id="kwaddbtn" style="font-size:12px;padding:7px 14px;margin-inline-start:10px;">+ إضافة</button></h2>
+      <div class="kwcard">
+        <table class="kwtbl"><thead><tr><th>رسالة العميل (الكلمة)</th><th>رد البوت</th><th>الحالة</th></tr></thead><tbody id="kwbody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cmodal" id="cmodal"><div class="box" style="max-width:520px;"><div class="t" id="cmt"></div><div id="cmb"></div><div class="row"><button class="btn ghost" id="cmcancel">إلغاء</button><button class="btn danger" id="cmdel" style="margin-inline-start:auto;">حذف</button><button class="btn" id="cmok">حفظ</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),1800);}
+const PROVIDERS=[
+ {id:'chatgpt',n:'ChatGPT',c:'#10a37f',g:'✳'},
+ {id:'gemini',n:'Gemini',c:'#1c72e8',g:'✦'},
+ {id:'claude',n:'Claude',c:'#d97757',g:'✱'},
+ {id:'xai',n:'xAI',c:'#333',g:'𝕏'},
+ {id:'deepseek',n:'DeepSeek',c:'#4d6bfe',g:'🐋'}
+];
+let connected={},pending=null;
+function renderChips(){
+ $('chips').innerHTML=PROVIDERS.map(p=>`<button class="chip ${connected[p.id]?'on':''}" data-id="${p.id}"><span class="lg" style="background:${p.c};">${p.g}</span>${p.n}${connected[p.id]?'<span class="st">متصل</span>':''}</button>`).join('');
+ $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+  const p=PROVIDERS.find(x=>x.id===b.dataset.id);
+  if(connected[p.id]){delete connected[p.id];renderChips();toast('فُصل '+p.n);return;}
+  pending=p;$('keylbl').textContent='مفتاح API — '+p.n;$('keyin').value='';$('keybox').classList.add('open');$('keyin').focus();
+ });
+}
+$('keysave').onclick=()=>{
+ connected[pending.id]=true;$('keybox').classList.remove('open');renderChips();toast('تم ربط '+pending.n+' ✓');
+};
+$('cmcancel').onclick=()=>$('cmodal').classList.remove('open');
+$('cmodal').addEventListener('click',e=>{if(e.target.id==='cmodal')$('cmodal').classList.remove('open');});
+let kws;
+try{kws=JSON.parse(localStorage.getItem('yorida-keywords')||'null')||null;}catch(e){kws=null;}
+if(!kws)kws=[
+ {kw:'أسعار',type:'text',val:'باقاتنا: سطحة داخل الرياض من 80 ر.س، خارج الرياض حسب المسافة. للحجز أرسل «حجز».',on:true},
+ {kw:'حجز',type:'flow',val:'حجز سطحة الرياض',on:true},
+ {kw:'إلغاء',type:'flow',val:'تأكيد الطلب',on:true},
+ {kw:'موظف',type:'text',val:'تم تحويلك لفريق الدعم، وسيرد عليك موظف خلال دقائق.',on:false}];
+function saveKw(){try{localStorage.setItem('yorida-keywords',JSON.stringify(kws));}catch(e){}}
+const KWFLOWS=['حجز سطحة الرياض','البوت الرئيسي','تأكيد الطلب','معلومات الدفع','تست رمز الطلب'];
+function renderKw(){
+ $('kwbody').innerHTML=kws.length?kws.map((k,i)=>`<tr data-i="${i}" style="cursor:pointer;"><td style="font-weight:700;">${esc(k.kw)}</td><td>${k.type==='flow'?'<span class="kwpill flow">🔁 فلو: '+esc(k.val)+'</span>':'<span class="kwpill txt">💬 '+esc(k.val.slice(0,50))+(k.val.length>50?'…':'')+'</span>'}</td><td onclick="event.stopPropagation()"><span class="kwsw ${k.on?'on':''}" data-sw="${i}"></span></td></tr>`).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--faint);padding:18px;">لا كلمات مفتاحية بعد — أضف أول كلمة</td></tr>';
+ $('kwbody').querySelectorAll('[data-sw]').forEach(s=>s.onclick=()=>{kws[+s.dataset.sw].on=!kws[+s.dataset.sw].on;saveKw();renderKw();});
+ $('kwbody').querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>openKwEdit(+tr.dataset.i));
+}
+let kwIdx=-1;
+function openKwEdit(i){
+ kwIdx=i;const k=i>=0?kws[i]:{kw:'',type:'flow',val:KWFLOWS[0],on:true};
+ $('cmt').textContent=i>=0?'تعديل الكلمة المفتاحية':'كلمة مفتاحية جديدة';
+ $('cmb').innerHTML=`<div class="frm">
+  <label>رسالة العميل (الكلمة المفتاحية)</label><input id="kkw" value="${esc(k.kw)}" placeholder="مثال: أسعار">
+  <label>رد البوت</label>
+  <div class="ktype"><button class="${k.type==='flow'?'on':''}" data-kt="flow">فلو</button><button class="${k.type==='text'?'on':''}" data-kt="text">رسالة نصية</button></div>
+  <div id="kflow" style="display:${k.type==='flow'?'block':'none'}"><label>الفلو المرتبط</label><select id="kfv">${KWFLOWS.map(f=>`<option ${f===k.val?'selected':''}>${f}</option>`).join('')}</select></div>
+  <div id="ktext" style="display:${k.type==='text'?'block':'none'}"><label>نص الرد</label><textarea id="ktv" rows="3" style="width:100%;background:var(--panel);border:1.5px solid var(--border);border-radius:11px;padding:10px 13px;font-size:13px;color:var(--text);outline:none;font-family:inherit;">${esc(k.type==='text'?k.val:'')}</textarea></div>
+ </div>`;
+ let ktype=k.type;
+ $('cmb').querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{ktype=b.dataset.kt;$('cmb').querySelectorAll('[data-kt]').forEach(x=>x.classList.toggle('on',x===b));$('kflow').style.display=ktype==='flow'?'block':'none';$('ktext').style.display=ktype==='text'?'block':'none';});
+ $('cmdel').style.display=i>=0?'':'none';
+ $('cmok').onclick=()=>{
+  const kw=$('kkw').value.trim();if(!kw){toast('اكتب الكلمة المفتاحية');return;}
+  const val=ktype==='flow'?$('kfv').value:$('ktv').value.trim();
+  if(ktype==='text'&&!val){toast('اكتب نص الرد');return;}
+  const row={kw,type:ktype,val,on:i>=0?kws[i].on:true};
+  if(i>=0)kws[i]=row;else kws.push(row);
+  saveKw();renderKw();$('cmodal').classList.remove('open');toast('حُفظت الكلمة ✓ — جرّبها في محاكي الشات بلدر');
+ };
+ $('cmdel').onclick=()=>{kws.splice(kwIdx,1);saveKw();renderKw();$('cmodal').classList.remove('open');toast('حُذفت الكلمة');};
+ $('cmodal').classList.add('open');
+}
+$('kwaddbtn').onclick=()=>openKwEdit(-1);
+renderChips();renderKw();
+</script>
+<script>
+function toggleTheme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);document.getElementById('themebtn').textContent=d?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('ytheme',d?'dark':'light');}catch(e){}}
+try{if(localStorage.getItem('ytheme')==='dark'){document.body.classList.add('dark');document.getElementById('themebtn').textContent='الوضع الفاتح';}}catch(e){}
+</script>
+</body>
+</html>
