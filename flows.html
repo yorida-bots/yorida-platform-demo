@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/lang.js?v=25"></script>
+<title>يوريدا — الفلوهات</title>
+<link rel="stylesheet" href="assets/style.css?v=8">
+<style>
+.flows{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.frow{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:13px 16px;transition:border-color .15s,box-shadow .15s;}
+.frow:hover{border-color:var(--accent);box-shadow:var(--shadow);}
+.frow .fic{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0;}
+.fmain{flex:1;min-width:0;}
+.fmain .fname{font-size:14px;font-weight:800;}
+.fmain .ftrig{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fcell{flex-shrink:0;text-align:center;min-width:70px;}
+.fcell .n{font-size:14.5px;font-weight:800;}
+.fcell .l{font-size:9.5px;color:var(--faint);font-weight:700;margin-top:2px;}
+.fedited2{font-size:10.5px;color:var(--faint);min-width:118px;text-align:center;flex-shrink:0;}
+.facts{display:flex;gap:8px;flex-shrink:0;align-items:center;}
+.fopen{background:var(--accent);color:#fff;font-weight:800;font-size:12px;padding:9px 16px;border-radius:11px;text-decoration:none;transition:opacity .15s;}
+.fopen:hover{opacity:.88;}
+.fdel2{width:36px;height:36px;border-radius:11px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:14px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;}
+.fdel2:hover{color:#c0392b;border-color:#c0392b;background:var(--panel2);}
+.fempty{text-align:center;color:var(--faint);font-size:12.5px;padding:34px 10px;border:1.5px dashed var(--border);border-radius:16px;line-height:2;}
+@media(max-width:760px){.fcell,.fedited2{display:none;}.frow{padding:12px;gap:10px;}.fopen{padding:8px 13px;}}
+.fcard{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;display:flex;flex-direction:column;}
+.fcard:hover{transform:translateY(-2px);border-color:var(--accent);}
+.fcard .ftop{display:flex;align-items:flex-start;gap:12px;}
+.fcard{position:relative;}
+.fdel{position:absolute;top:12px;left:12px;width:30px;height:30px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;line-height:1;}
+.fdel:hover{color:#c0392b;border-color:#c0392b;background:var(--panel2);}
+.fmodal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;}
+.fmodal.open{display:flex;}
+.fmbox{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px 24px;width:300px;text-align:center;box-shadow:var(--shadow-lg);}
+.fmbox .t{font-size:15px;font-weight:800;margin-bottom:6px;}
+.fmbox .s{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.8;}
+.fmbox .row{display:flex;gap:10px;}
+.fmbox .row button{flex:1;padding:10px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;border:1.5px solid var(--border);background:var(--panel2);color:var(--text);}
+.fmbox .row .yes{background:#c0392b;border-color:#c0392b;color:#fff;}
+.restorebtn{display:none;margin-top:14px;background:transparent;border:1.5px dashed var(--border);color:var(--muted);border-radius:11px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.fcard .fic{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;flex-shrink:0;}
+.fcard .fname{font-size:15px;font-weight:800;}
+.fcard .ftrig{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.7;}
+.fstats{display:flex;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.fstats .fs{flex:1;}
+.fstats .fsn{font-size:16px;font-weight:800;}
+.fstats .fsl{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;}
+.statuschip{font-size:10px;font-weight:800;padding:4px 11px;border-radius:99px;flex-shrink:0;}
+.backbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:15px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0;}
+.backbtn:hover{background:var(--panel2);color:var(--text);}
+.greetrow{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 2px;}
+.faddbtn{margin-inline-start:auto;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:10px 18px;border-radius:12px;text-decoration:none;display:flex;align-items:center;gap:7px;box-shadow:0 8px 20px -10px var(--accent);white-space:nowrap;transition:opacity .15s;}
+.faddbtn:hover{opacity:.9;}
+.faddbtn .pl{font-size:17px;font-weight:400;line-height:1;}
+.statuschip.pub{background:var(--accent-soft);color:var(--accent-softtext);}
+.statuschip.draft{background:#fdf3dc;color:#a06a10;}
+body.dark .statuschip.draft{background:#3a3018;color:#d8b36a;}
+.fedit{margin-top:14px;display:block;text-align:center;background:var(--accent);color:#fff;font-weight:800;font-size:12.5px;padding:11px;border-radius:13px;text-decoration:none;transition:opacity .15s;}
+.fedit:hover{opacity:.9;}
+.fnew{border:2px dashed var(--border);background:transparent;box-shadow:none;align-items:center;justify-content:center;min-height:220px;cursor:pointer;text-decoration:none;color:var(--text);}
+.fnew:hover{border-color:var(--accent);}
+.fnew .plus{width:52px;height:52px;border-radius:18px;background:var(--accent-soft);color:var(--accent-softtext);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:300;}
+.fnew .t{font-size:14px;font-weight:800;margin-top:12px;}
+.fnew .s{font-size:11px;color:var(--muted);margin-top:5px;}
+.fedited{font-size:10px;color:var(--faint);margin-top:10px;}
+@media(max-width:899px){.greetrow .backbtn{display:none;}}
+@media(max-width:1023px){.flows{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="backbtn" href="dashboard.html" title="رجوع للرئيسية">→</a>
+  <div class="brand"><div class="mark" style="width:30px;height:30px;border-radius:9px;"><div class="bub" style="width:13px;height:10px;"></div></div><div class="bname" style="font-size:15px;">يوريدا</div></div>
+  <div class="links"><a href="dashboard.html">الرئيسية</a><a href="inbox.html">المحادثات</a><a href="flows.html" class="on">الفلوهات</a></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="mark"><div class="bub"></div></div>
+      <div><div class="bname">يوريدا</div><div class="bsub">بوتات واتساب لمنشأتك</div></div>
+    </div>
+    <div class="nav">
+      <a href="dashboard.html"><span class="nic">ت</span>التحليلات</a>
+      <a href="inbox.html"><span class="nic">ص</span>صندوق الوارد<span class="tag">2</span></a>
+      <a href="pipelines.html"><span class="nic">م</span>المسارات</a>
+      <a href="contacts.html"><span class="nic">ج</span>جهات الاتصال</a>
+      <a href="ai.html"><span class="nic">ذ</span>مركز الذكاء</a>
+      <a href="flows.html" class="on"><span class="nic">ف</span>الفلوهات</a>
+      <a href="broadcasts.html"><span class="nic">ر</span>الرسائل الجماعية</a>
+      <a href="tools.html"><span class="nic">أ</span>الأدوات</a>
+      <a href="settings.html"><span class="nic">إ</span>الإعدادات</a>
+      <a href="whatsapp.html"><span class="nic">ق</span>قوالب واتساب</a>
+      <a href="store.html"><span class="nic">ن</span>قوالب البوت</a>
+    </div>
+    <div class="sidefoot"><button class="themebtn" onclick="toggleTheme()" id="themebtn">الوضع الداكن</button></div>
+  </div>
+  <div class="main">
+    <div class="subnav" style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:flex;gap:6px;padding:12px 16px;margin-bottom:18px;flex-wrap:wrap;">
+      <a href="tags.html" style="color:var(--muted);text-decoration:none;font-size:13px;font-weight:800;padding:4px 10px;">الوسوم</a>
+      <a href="custom-fields.html" style="color:var(--muted);text-decoration:none;font-size:13px;font-weight:800;padding:4px 10px;">الحقول المخصصة</a>
+      <a href="email-topics.html" style="color:var(--muted);text-decoration:none;font-size:13px;font-weight:800;padding:4px 10px;">مواضيع البريد</a>
+      <a href="error-log.html" style="color:var(--muted);text-decoration:none;font-size:13px;font-weight:800;padding:4px 10px;">سجل الأخطاء</a>
+    </div>
+    <div class="greetrow"><a class="backbtn" href="dashboard.html" title="رجوع للرئيسية">→</a><div class="greet">الفلوهات</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a class="faddbtn" href="builder.html?new=1"><span class="pl">+</span>فلو جديد</a><button class="btn ghost" type="button" onclick="alert('سلة المهملات فارغة. الفلوهات المحذوفة تبقى هنا 30 يوماً قبل الحذف النهائي.')">🗑 سلة المهملات</button><a class="btn ghost" href="custom-fields.html" style="text-decoration:none">#️⃣ المتغيرات والحقول المخصصة</a></div></div>
+    <div class="folderrow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><span style="font-size:12px;font-weight:800;color:var(--muted)">المجلدات:</span><span class="folderchip on" style="background:var(--panel);border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;cursor:pointer">الكل</span><span class="folderchip" style="background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer">📁 الحملات</span><span class="folderchip" style="background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer">📁 تجارب</span><span class="folderchip" style="border:1px dashed var(--border);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer">+ مجلد جديد</span></div>
+    <div class="greet-sub">هنا تبني رحلة عميلك مع البوت: يرحّب، يسأل، يجمع البيانات، ينشئ الطلب في نظامك، ويحوّل لموظف عند الحاجة. بيانات تجريبية للمعاينة.</div>
+    <div class="flows">
+      <div class="frow" data-demo="d1">
+        <div class="fic" style="background:#1b6b58">🚗</div>
+        <div class="fmain"><div class="fname">حجز سطحة الرياض</div><div class="ftrig">⚡ المحفز: كلمة «سطحة» أو أول رسالة من عميل جديد</div></div>
+        <span class="statuschip pub">منشور</span>
+        <div class="fcell"><div class="n">13</div><div class="l">بلوكاً</div></div>
+        <div class="fedited2">آخر تعديل: اليوم 13:40</div>
+        <div class="facts"><a class="fopen" href="builder.html">فتح الباني</a></div>
+      </div>
+      <div class="frow" data-demo="d2">
+        <div class="fic" style="background:#2563eb">👋</div>
+        <div class="fmain"><div class="fname">ترحيب العملاء الجدد</div><div class="ftrig">⚡ المحفز: أول رسالة من رقم غير مسجل</div></div>
+        <span class="statuschip pub">منشور</span>
+        <div class="fcell"><div class="n">3</div><div class="l">بلوكات</div></div>
+        <div class="fedited2">آخر تعديل: أمس 18:12</div>
+        <div class="facts"><a class="fopen" href="builder.html">فتح الباني</a></div>
+      </div>
+      <div class="frow" data-demo="d3">
+        <div class="fic" style="background:#d97706">📦</div>
+        <div class="fmain"><div class="fname">متابعة حالة البلاغ</div><div class="ftrig">⚡ المحفز: كلمة «حالة» أو «وين الفني»</div></div>
+        <span class="statuschip draft">مسودة</span>
+        <div class="fcell"><div class="n">6</div><div class="l">بلوكات</div></div>
+        <div class="fedited2">آخر تعديل: قبل 3 أيام</div>
+        <div class="facts"><a class="fopen" href="builder.html">إكمال البناء</a></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="fmodal" id="dmodal">
+  <div class="fmbox">
+    <div class="t">حذف الفلو؟</div>
+    <div class="s" id="dmname"></div>
+    <div class="row"><button id="dmno">لا</button><button class="yes" id="dmyes">نعم، احذف</button></div>
+  </div>
+</div>
+<button class="restorebtn" id="restorebtn">↩ استعادة الفلوهات التجريبية المحذوفة</button>
+<script>
+/* حذف الفلوهات */
+let pendingDel=null;
+function hiddenDemo(){try{return JSON.parse(localStorage.getItem('yorida-hidden-demo')||'[]');}catch(e){return[];}}
+function hideDemo(id){const h=hiddenDemo();if(!h.includes(id))h.push(id);try{localStorage.setItem('yorida-hidden-demo',JSON.stringify(h));}catch(e){}}
+function askDelete(name,fn){pendingDel=fn;document.getElementById('dmname').textContent='«'+name+'»';document.getElementById('dmodal').classList.add('open');}
+document.getElementById('dmno').onclick=()=>{pendingDel=null;document.getElementById('dmodal').classList.remove('open');};
+document.getElementById('dmyes').onclick=()=>{const f=pendingDel;pendingDel=null;document.getElementById('dmodal').classList.remove('open');if(f)f();};
+document.getElementById('dmodal').addEventListener('click',e=>{if(e.target.id==='dmodal'){pendingDel=null;document.getElementById('dmodal').classList.remove('open');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pendingDel=null;document.getElementById('dmodal').classList.remove('open');}});
+function addTrash(row,name,fn){const b=document.createElement('button');b.className='fdel2';b.title='حذف الفلو';b.textContent='🗑';b.onclick=e=>{e.preventDefault();e.stopPropagation();askDelete(name,fn);};const acts=row.querySelector('.facts');if(acts)acts.appendChild(b);else row.appendChild(b);}
+/* البطاقات التجريبية */
+document.querySelectorAll('.frow[data-demo]').forEach(c=>{
+ if(hiddenDemo().includes(c.dataset.demo)){c.remove();return;}
+ const name=c.querySelector('.fname').textContent;
+ addTrash(c,name,()=>{hideDemo(c.dataset.demo);c.remove();refreshRestore();});
+});
+function refreshRestore(){document.getElementById('restorebtn').style.display=hiddenDemo().length?'inline-block':'none';
+ const rows=document.querySelectorAll('.frow[data-demo]');let emp=document.getElementById('fempty');
+ if(!rows.length&&!emp){emp=document.createElement('div');emp.id='fempty';emp.className='fempty';emp.textContent='الفلوهات التجريبية محذوفة — تقدر تستعيدها بالزر تحت، أو تبدأ فلو جديد من عندك.';document.querySelector('.flows').appendChild(emp);}
+ if(rows.length&&emp)emp.remove();}
+document.getElementById('restorebtn').onclick=()=>{try{localStorage.removeItem('yorida-hidden-demo');}catch(e){}location.reload();};
+refreshRestore();
+/* الفلوهات المحفوظة من الباني تظهر كبطاقات قبل بطاقة «فلو جديد» */
+try{
+ const ix=JSON.parse(localStorage.getItem('yorida-flows')||'[]');
+ const host=document.querySelector('.flows');
+ ix.forEach(f=>{
+  const d=document.createElement('div');d.className='frow';
+  d.innerHTML=`<div class="fic" style="background:#0e7490">⚡</div><div class="fmain"><div class="fname"></div><div class="ftrig">فلو أنشأته من الباني</div></div><span class="statuschip ${f.published?'pub':'draft'}">${f.published?'منشور':'مسودة'}</span><div class="fcell"><div class="n">${f.blocks||0}</div><div class="l">بلوكات</div></div><div class="fedited2"></div><div class="facts"><a class="fopen" href="builder.html?flow=${f.id}">فتح الباني</a></div>`;
+  d.querySelector('.fname').textContent=f.name||'فلو بدون اسم';
+  d.querySelector('.fedited2').textContent='آخر تعديل: '+new Date(f.updated||Date.now()).toLocaleString('ar-SA');
+  addTrash(d,f.name||'فلو بدون اسم',()=>{try{localStorage.removeItem('yorida-flow-'+f.id);const ix2=JSON.parse(localStorage.getItem('yorida-flows')||'[]').filter(x=>x.id!==f.id);localStorage.setItem('yorida-flows',JSON.stringify(ix2));}catch(e){}d.remove();});
+  host.appendChild(d);
+ });
+}catch(e){}
+function toggleTheme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);document.getElementById('themebtn').textContent=d?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('ytheme',d?'dark':'light');}catch(e){}}
+try{if(localStorage.getItem('ytheme')==='dark'){document.body.classList.add('dark');document.getElementById('themebtn').textContent='الوضع الفاتح';}}catch(e){}
+</script>
+</body>
+</html>
