@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/lang.js?v=25"></script>
+<title>يوريدا — تسجيل الدخول</title>
+<link rel="stylesheet" href="assets/style.css?v=8">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand">
+      <div class="mark"><div class="bub"></div></div>
+      <div><div class="bname">يوريدا</div><div class="bsub">بوتات واتساب لمنشأتك</div></div>
+    </div>
+    <div class="ltitle">ديمو يوريدا</div>
+    <div class="lsub">نسخة تجريبية للمعاينة بحساب وهمي وبيانات غير حقيقية.</div>
+    <form id="lform">
+    <div class="lfield">
+      <label>حساب الديمو</label>
+      <div style="padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;opacity:.75;font-size:14px;background:var(--panel2);">حساب تجريبي — بيانات وهمية</div>
+    </div>
+    <button class="lbtn" type="submit" style="cursor:pointer;">دخول الديمو</button>
+    </form>
+    <div class="lnote">نسخة تجريبية — الدخول بضغطة واحدة. لا يُطلب ولا يُحفظ أي رقم جوال أو رمز حقيقي.</div>
+    <button class="ltheme" onclick="toggleTheme()">تبديل الوضع الداكن</button>
+  </div>
+</div>
+<script>
+function applyTheme(d){document.body.classList.toggle('dark',d);}
+function toggleTheme(){const d=!document.body.classList.contains('dark');applyTheme(d);try{localStorage.setItem('ytheme',d?'dark':'light');}catch(e){}}
+try{applyTheme(localStorage.getItem('ytheme')==='dark');}catch(e){}
+document.getElementById('lform').addEventListener('submit',function(e){
+  e.preventDefault();
+  try{localStorage.setItem('yuser','demo');}catch(e){}
+  location.href='dashboard.html';
+});
+</script>
+</body>
+</html>
