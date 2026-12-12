@@ -114,7 +114,7 @@ const PANES={
    <button class="btn ghost" disabled>إعادة تسمية الحساب</button>
    <button class="btn ghost" disabled>تغيير شعار الحساب</button>
   </div>`,
- channels:()=>`<div class="setwrap">${CHANNELS.map(c=>`<div class="chrow2" data-n="${c[1]}"><span class="ic">${c[0]}</span><span class="nm">${c[1]}</span><span class="cn">${c[1]==='WhatsApp'?'مربوط':'ربط'}</span></div>`).join('')}</div>`,
+ channels:()=>`<div class="setwrap">${CHANNELS.map(c=>`<div class="chrow2" data-n="${c[1]}"><span class="ic">${c[0]}</span><span class="nm">${c[1]}</span><span class="cn">${c[1]==='WhatsApp'?(window.__YLANG==='en'?'Not connected · Try demo':'غير مرتبط · جرّب المحاكاة'):'ربط'}</span></div>`).join('')}</div>`,
  integrations:()=>`<div class="setwrap">${INTEG.map(n=>`<div class="chrow2" data-n="${n}"><span class="ic">🔗</span><span class="nm">${n}</span><span class="cn">ربط</span></div>`).join('')}</div>`,
  admins:()=>`<div class="setwrap">
    <div class="admcard"><span class="at">الأدمنز</span><button class="manage" data-page="admins.html">إدارة</button><span class="ad">تعاون بسلاسة مع فريقك، عيّن الأدوار، وبسّط إدارة الحساب لإنتاجية أعلى.</span></div>
