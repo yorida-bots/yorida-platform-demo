@@ -40,6 +40,25 @@ html[dir=ltr] .esw input:checked+span:before{transform:translateX(17px);}
 .tmodal.open{display:flex;}
 .tcard{background:var(--panel);border:1px solid var(--panel2);border-radius:16px;padding:20px;width:100%;max-width:420px;box-shadow:0 18px 50px rgba(0,0,0,.25);max-height:85vh;overflow:auto;}
 .tcard .tt{font-weight:800;font-size:14.5px;margin-bottom:6px;}
+.demoribbon{display:inline-block;font-size:10.5px;font-weight:800;border-radius:99px;padding:4px 12px;background:#fdf3e3;color:#b8860b;margin-bottom:10px;}
+.wizsteps{display:flex;gap:6px;margin:4px 0 16px;}
+.wizsteps i{flex:1;height:4px;border-radius:99px;background:var(--panel2);}
+.wizsteps i.on{background:var(--accent);}
+.wfield{display:block;font-size:12px;font-weight:700;margin:10px 0 4px;}
+.win{width:100%;padding:10px 12px;border:1px solid var(--panel2);border-radius:10px;font-family:inherit;font-size:13.5px;background:var(--panel);color:var(--text);}
+.wnote{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:10px;line-height:1.7;}
+.wiznav{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;}
+.wawizard{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:22px;border:1px solid var(--border);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 20px 70px #0004;}
+.wawizard::backdrop{background:#18141088;}
+.wawizard h1{font-size:19px;line-height:1.4;margin:0 0 12px;}
+.wawizard h1:focus{outline:none;}
+.wawizard p{font-size:14px;line-height:1.65;color:var(--text);margin:0;}
+.wfixture{font-size:16px;font-weight:800;letter-spacing:.06em;margin-block:12px;}
+.wiznav{flex-wrap:wrap;justify-content:flex-start;}
+.connline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;}
+.wsuccess{text-align:center;padding:6px 0;}
+.wsuccess .big{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#e7f4ec;color:#1d7a4d;font-size:34px;font-weight:900;line-height:1;}
+.wsuccess .wt2{font-weight:800;font-size:15px;margin:10px 0 4px;}
 </style>
 </head>
 <body>
@@ -69,10 +88,11 @@ html[dir=ltr] .esw input:checked+span:before{transform:translateX(17px);}
     <div class="sidefoot"><button class="themebtn" onclick="toggleTheme()" id="themebtn">الوضع الداكن</button></div>
   </div>
   <div class="main">
-    <div class="crumbs"><a href="settings.html">الإعدادات</a> / <a href="settings.html">القنوات</a> / …</div>
+    <div class="crumbs"><a href="settings.html">الإعدادات</a> / <a href="settings.html?tab=channels">القنوات</a> / WhatsApp</div>
     <div class="phonecard">
-      <div class="pn">رقم تجريبي غير مرتبط</div>
+      <div class="pn" id="pnum">رقم تجريبي غير مرتبط</div>
       <div class="bn">يوريدا — عرض تجريبي</div>
+      <div id="connarea" style="margin-top:14px;"></div>
     </div>
     <div class="wtabs" id="tabs">
       <button data-t="links" class="on">روابط مفيدة</button>
@@ -170,6 +190,46 @@ const PANES={
  calls:()=>`<div class="empty">مكالمات واتساب الصوتية تُدار من هنا في النسخة الحية — لا توجد مكالمات في الديمو.</div>`,
  waflows:()=>`<div class="empty">فلوهات واتساب (WhatsApp Flows) — نماذج تفاعلية داخل المحادثة.<br><button class="btn" style="margin-top:14px;" onclick="toast('إنشاء فلو واتساب — نسخة تجريبية')">+ إنشاء فلو</button></div>`,
 };
+const CONN_KEY='yorida-wa-demo-v2';
+const L=(ar,en)=>window.__YLANG==='en'?en:ar;
+const fakeNum='+966 5X XXX XXXX';
+let connected=false;
+try{connected=localStorage.getItem(CONN_KEY)==='complete';}catch(e){}
+function renderConn(){
+ const area=$('connarea'),pn=$('pnum');
+ pn.textContent=connected?fakeNum:L('واتساب غير مرتبط','WhatsApp not connected');
+ area.innerHTML=connected?`<div class="connline"><span class="stchip">${L('تمت المحاكاة','Simulation complete')}</span><span>${L('لا يوجد رقم متصل فعلياً','No real number is connected')}</span><button type="button" class="btn ghost" id="disc">${L('إعادة ضبط التجربة','Reset simulation')}</button></div>`:`<button type="button" class="btn" id="connectbtn">${L('ابدأ محاكاة ربط واتساب','Simulate connecting WhatsApp')}</button><div class="wnote">${L('جرّب كيف يربط كل عميل رقمه من داخل يوريدا. لا تحتاج حساباً أو رقماً حقيقياً.','See how customers connect their own number from Yorida. No real account or number is needed.')}</div>`;
+ if(connected){$('disc').onclick=()=>{connected=false;try{localStorage.removeItem(CONN_KEY);}catch(e){}renderConn();$('connectbtn').focus();};}
+ else {$('connectbtn').onclick=openWizard;}
+}
+function openWizard(){
+ const m=document.createElement('dialog');
+ m.className='wawizard';m.setAttribute('aria-labelledby','wizTitle');
+ document.body.append(m);
+ let step=0, biz='existing', account='existing';
+ const titles=[L('ربط واتساب من يوريدا','Connect WhatsApp from Yorida'),L('النشاط التجاري','Business portfolio'),L('حساب واتساب للأعمال','WhatsApp Business account'),L('اختيار الرقم التجريبي','Choose a demo number'),L('محاكاة التحقق','Simulate verification'),L('اكتملت محاكاة الربط','Connection simulation complete')];
+ const screens=[
+  ()=>`<p>${L('في الربط الحقيقي، يكمل العميل التفويض في نافذة ميتا ويظل الحساب والرقم ملكه. هنا ستجرب الخطوات بدون تسجيل دخول.','In a live connection, the customer completes authorization in Meta and keeps ownership of the account and number. This walkthrough needs no login.')}</p>`,
+  ()=>`<label class="wfield" for="wbiz">${L('اختر نشاطاً تجريبياً','Select a demo portfolio')}</label><select class="win" id="wbiz"><option value="existing">${L('نشاط يوريدا التجريبي','Yorida demo business')}</option><option value="new">${L('محاكاة إنشاء نشاط جديد','Simulate creating a portfolio')}</option></select>`,
+  ()=>`<label class="wfield" for="waccount">${L('اختر حساباً تجريبياً','Select a demo account')}</label><select class="win" id="waccount"><option value="existing">${L('حساب واتساب للأعمال التجريبي','Demo WhatsApp Business account')}</option><option value="new">${L('محاكاة إنشاء حساب جديد','Simulate creating an account')}</option></select>`,
+  ()=>`<div class="wfixture" dir="ltr">${fakeNum}</div><p>${L('هذا مثال غير قابل للاتصال. لا تدخل رقم جوالك.','This example cannot be dialed. Do not enter your own number.')}</p>`,
+  ()=>`<p>${L('اضغط لمحاكاة نجاح التحقق. لن تصلك رسالة أو مكالمة، ولا يُطلب منك إدخال أي رمز.','Simulate a successful verification. No text or call will arrive and you do not enter a code.')}</p>`,
+  ()=>`<div class="wsuccess"><span class="big" aria-hidden="true">✓</span><div class="wfixture" dir="ltr">${fakeNum}</div></div><p>${L('لم يتم ربط أي رقم أو إرسال بيانات إلى ميتا. يُحفظ فقط اكتمال المحاكاة في هذا المتصفح.','No number was connected and no data was sent to Meta. Only completion of the simulation is saved in this browser.')}</p>`
+ ];
+ function draw(){
+  const last=step===titles.length-1;
+  m.innerHTML=`<div class="wizsteps" aria-hidden="true">${titles.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><span class="demoribbon">${L('محاكاة فقط','Simulation only')} · ${step+1}/${titles.length}</span><h1 id="wizTitle" tabindex="-1">${titles[step]}</h1>${screens[step]()}<div class="wiznav"><button type="button" class="btn" id="wnext">${last?L('إنهاء','Done'):step===4?L('محاكاة نجاح التحقق','Simulate successful verification'):L('متابعة','Continue')}</button>${step>0?`<button type="button" class="btn ghost" id="wback">${L('رجوع','Back')}</button>`:''}<button type="button" class="btn ghost" id="wcancel">${L('إلغاء','Cancel')}</button></div>`;
+  if(step===1){$('wbiz').value=biz;$('wbiz').onchange=()=>{biz=$('wbiz').value;};}
+  if(step===2){$('waccount').value=account;$('waccount').onchange=()=>{account=$('waccount').value;};}
+  $('wnext').onclick=()=>{if(!last){step++;draw();return;}connected=true;try{localStorage.setItem(CONN_KEY,'complete');}catch(e){}m.close();renderConn();$('disc').focus();};
+  $('wcancel').onclick=()=>m.close();
+  if(step>0)$('wback').onclick=()=>{step--;draw();};
+  if(m.open)$('wizTitle').focus();
+ }
+ m.addEventListener('close',()=>{m.remove();if(!connected)$('connectbtn')?.focus();},{once:true});
+ draw();m.showModal();$('wizTitle').focus();
+}
+renderConn();
 function show(t){
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  $('pane').innerHTML=PANES[t]();
