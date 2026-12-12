@@ -932,6 +932,16 @@ document.addEventListener('keydown',e=>{
   const b2=meas();
   panX+=((r.left+r.width/2)-(b2.x0+b2.x1)/2)/zm;
   panY+=((r.top+(r.height-80)/2)-(b2.y0+b2.y1)/2)/zm;
+  if(r.width<900&&scale<0.72){
+   scale=0.72;apply();
+   const st=cv.querySelector('.node.t-start')||cv.querySelector('.node');
+   if(st){
+    const nx=flow.edges.length?cv.querySelectorAll('.node')[1]:null;
+    const sb=st.getBoundingClientRect(),nb=nx?nx.getBoundingClientRect():null;
+    const cx=nb?(Math.min(sb.left,nb.left)+Math.max(sb.right,nb.right))/2:(sb.left+sb.right)/2;
+    panX+=((r.left+r.width*.5)-cx)/zm;panY+=((r.top+r.height*.32)-(sb.top))/zm;
+   }
+  }
   apply();
  };
  $('zfit').onclick=window._fitAll;
